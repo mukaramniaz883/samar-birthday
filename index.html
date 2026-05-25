@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday Samar ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f4a7b9;
+    --rose: #e75480;
+    --blush: #fce4ec;
+    --cream: #fff8f0;
+    --lavender: #e8d5f5;
+    --gold: #d4a853;
+    --white: #ffffff;
+    --card-bg: rgba(25, 10, 15, 0.75);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* مین اسکرین کی ڈبل اسکرولنگ روکنے کے لیے */
+    font-family: 'Poppins', sans-serif;
+    background: #100508;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── بیک گراؤنڈ ── */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    transition: filter 1.2s ease;
+    background: linear-gradient(rgba(10,4,12,0.65), rgba(10,4,12,0.75)), 
+                url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000') center/cover no-repeat;
+  }
+
+  .page-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                visibility 0.6s;
+  }
+
+  .page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* پیج گریڈینٹس */
+  #page1 { background: linear-gradient(135deg, rgba(26,10,15,0.4) 0%, rgba(100,30,50,0.3) 100%); }
+  #page2 { background: linear-gradient(135deg, rgba(20,8,25,0.45) 0%, rgba(80,20,60,0.35) 100%); }
+  #page3 { background: linear-gradient(180deg, rgba(10,15,30,0.5) 0%, rgba(20,10,20,0.45) 100%); }
+  #page4 { background: linear-gradient(135deg, rgba(5,5,15,0.6) 0%, rgba(30,10,20,0.55) 100%); }
+  #page5 { background: linear-gradient(180deg, rgba(5,5,20,0.7) 0%, rgba(10,5,20,0.75) 100%); }
+
+  #particleCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ── گلاس کارڈ بیس اسٹائل ── */
+  .glass-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 30px 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 650px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* ── دوسرے پیج کے لیے اسکرول ایبل کارڈ کی خاص سیٹنگز ── */
+  .scrollable-card {
+    max-height: 60vh; /* کارڈ موبائل اسکرین کے 60% سے بڑا نہیں ہوگا */
+    overflow-y: auto; /* اگر ٹیکسٹ زیادہ ہوا تو کارڈ کے اندر اسکرول بار بن جائے گا */
+    padding-right: 10px; /* اسکرول بار اور ٹیکسٹ میں فاصلہ */
+    -webkit-overflow-scrolling: touch; /* آئی فون پر اسموتھ اسکرولنگ کے لیے */
+  }
+
+  /* اسکرول بار کو خوبصورت اور پتلا بنانے کے لیے (Custom Scrollbar) */
+  .scrollable-card::-webkit-scrollbar {
+    width: 5px;
+  }
+  .scrollable-card::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+  }
+  .scrollable-card::-webkit-scrollbar-thumb {
+    background: var(--pink);
+    border-radius: 10px;
+  }
+
+  /* ── بٹنز ── */
+  .btn-glow {
+    display: inline-block;
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(244,167,185,0.6);
+    background: rgba(244,167,185,0.12);
+    color: #fce4ec;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .btn-glow:hover {
+    border-color: rgba(244,167,185,1);
+    box-shadow: 0 0 25px rgba(244,167,185,0.4);
+    transform: translateY(-2px);
+    color: #fff;
+  }
+
+  /* ── ٹیکسٹ اسٹائلز ── */
+  .welcome-title { font-family: 'Great Vibes', cursive; font-size: clamp(2.8rem, 8vw, 5.5rem); color: #fff; text-shadow: 0 0 25px rgba(244,167,185,0.6); text-align: center; margin-bottom: 10px; line-height: 1.2; }
+  .welcome-sub { font-size: clamp(0.8rem, 2vw, 1rem); color: rgba(252,228,236,0.75); text-align: center; margin-bottom: 35px; letter-spacing: 3px; text-transform: uppercase; }
+  .section-title { font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 6vw, 3.5rem); color: var(--pink); text-align: center; margin-bottom: 15px; text-shadow: 0 0 20px rgba(244,167,185,0.4); }
+
+  /* اردو فونٹ آپٹیمائزیشن */
+  .urdu-message {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+    color: #fce4ec;
+    direction: rtl;
+    line-height: 2.4;
+    text-align: right;
+  }
+
+  /* اینیمیشنز */
+  .bouquet-container { width: 150px; height: 150px; margin: 0 auto 25px; animation: float 4s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .heartbeat { display:inline-block; animation: heartbeat 1.5s ease-in-out infinite; }
+  @keyframes heartbeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.25); } 28% { transform: scale(1); } 42% { transform: scale(1.15); } 70% { transform: scale(1); } }
+
+  /* میموری ٹائم لائن */
+  .memory-timeline { width:100%; max-width:600px; max-height: 60vh; overflow-y: auto; padding-right: 5px; }
+  .memory-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 18px 22px; margin-bottom: 12px; position: relative; }
+  .memory-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background: linear-gradient(180deg, var(--pink), var(--gold)); border-radius: 4px 0 0 4px; }
+  .memory-place { font-family:'Great Vibes',cursive; font-size:1.5rem; color:var(--pink); margin-bottom:5px; }
+  .memory-text  { font-size:0.88rem; color:rgba(252,228,236,0.85); line-height:1.6; }
+
+  /* لفافہ */
+  .envelope-container { perspective:1000px; cursor:pointer; margin: 15px 0; }
+  .envelope { width:240px; height:160px; position:relative; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+  .envelope.opened { transform: rotateY(180deg); }
+  .envelope-body { position:absolute; inset:0; background: linear-gradient(135deg, #f5e6c8, #ffe4b5); border-radius:8px; border:2px solid rgba(212,168,83,0.5); box-shadow:0 10px 30px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; backface-visibility:hidden; }
+  .envelope-flap { position:absolute; top:0; left:0; right:0; height:50%; background: linear-gradient(135deg,#ffe0a0,#f5e6c8); clip-path: polygon(0 0,50% 75%,100% 0); transform-origin: top center; transition: transform 0.6s ease; z-index:2; }
+  .envelope.opened .envelope-flap { transform: rotateX(180deg); }
+  .envelope-seal { width:40px; height:40px; background: radial-gradient(circle,#e75480,#c1184a); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; box-shadow:0 0 15px rgba(231,84,128,0.4); position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:3; }
+  .envelope-back { position:absolute; inset:0; background: linear-gradient(135deg,#1a0a0f,#2d1020); border-radius:8px; border:1px solid rgba(244,167,185,0.2); display:flex; align-items:center; justify-content:center; backface-visibility:hidden; transform: rotateY(180deg); color:rgba(252,228,236,0.6); font-size:0.85rem; }
+
+  .letter-content { max-width:600px; display:none; margin-top: 15px; max-height: 40vh; overflow-y: auto; }
+  .letter-paper { background: rgba(245,230,200,0.12); border:1px solid rgba(212,168,83,0.3); border-radius:16px; padding:22px; }
+  .letter-line { font-size:0.95rem; color:rgba(252,228,236,0.9); line-height:1.7; margin-bottom:8px; }
+  .letter-line em { font-style:italic; color:var(--pink); }
+
+  /* فائنل پیج */
+  .final-title { font-family:'Great Vibes',cursive; font-size: clamp(2.3rem, 7vw, 4rem); color:#fff; text-shadow:0 0 25px rgba(244,167,185,0.6); text-align:center; margin-bottom:15px; }
+  .final-message { font-size:0.92rem; color:rgba(252,228,236,0.9); text-align:center; line-height:1.9; }
+  .goodbye-text { font-family:'Great Vibes',cursive; font-size:2.3rem; color:var(--pink); text-align:center; margin-top:15px; text-shadow:0 0 15px rgba(244,167,185,0.5); }
+
+  /* نیویگیشن ڈوٹس */
+  .page-dots { position:fixed; right:20px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:12px; z-index:1000; }
+  .dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.3); cursor:pointer; transition: all 0.3s ease; border:1px solid rgba(255,255,255,0.5); }
+  .dot.active { background:var(--pink); box-shadow:0 0 12px rgba(244,167,185,1); transform:scale(1.3); }
+  .tap-hint { font-size:0.8rem; color:rgba(252,228,236,0.5); text-align:center; margin-top:8px; }
+
+  @media (max-width: 600px) {
+    .glass-card { padding: 20px 15px; background: rgba(20, 8, 12, 0.88); }
+    .page-dots { display: none; }
+    .btn-glow { width: 100%; max-width: 260px; padding: 12px 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer" id="bgLayer"></div>
+<canvas id="particleCanvas"></canvas>
+
+<div class="page-dots" id="pageDots">
+  <div class="dot active" onclick="goToPage(0)"></div>
+  <div class="dot" onclick="goToPage(1)"></div>
+  <div class="dot" onclick="goToPage(2)"></div>
+  <div class="dot" onclick="goToPage(3)"></div>
+  <div class="dot" onclick="goToPage(4)"></div>
+</div>
+
+<div class="page-container">
+  <section class="page active" id="page1">
+    <div class="bouquet-container">
+      <svg style="width:100%; height:100%; filter: drop-shadow(0 0 15px rgba(244,167,185,0.5));" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#4a7c3f" stroke-width="2.5" stroke-linecap="round" fill="none">
+          <path d="M100 180 Q95 150 90 130"/><path d="M100 180 Q100 155 100 135"/><path d="M100 180 Q105 150 110 130"/>
+        </g>
+        <g transform="translate(100,115)">
+          <circle cx="0" cy="0" r="16" fill="#e75480" opacity="0.9"/>
+          <circle cx="0" cy="-4" r="6" fill="#ff6b9d"/>
+        </g>
+        <g transform="translate(80,125)">
+          <circle cx="0" cy="0" r="14" fill="#ffb6c1" opacity="0.9"/>
+        </g>
+        <g transform="translate(120,125)">
+          <circle cx="0" cy="0" r="14" fill="#dda0dd" opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+    <h1 class="welcome-title">Happy Birthday Samar <span class="heartbeat">❤️</span></h1>
+    <p class="welcome-sub">with good wishes & memories</p>
+    <button class="btn-glow" onclick="goToPage(1)">Message For You 💌</button>
+  </section>
+
+  <section class="page" id="page2">
+    <h2 class="section-title">A Message From My Heart</h2>
+    <div class="glass-card scrollable-card">
+      <p class="urdu-message">
+        سالگرہ مبارک پیاری ثمر❣️<br><br>
+        اُمید ہے آپ خیریت سے ہوں گی۔ پہلے تو بہت معذرت کہ میں آپ کو یہ میسیج بھیج کر تنگ کر رہا ہوں ۔۔ میں نے خود کو روکنے کی بہت کوشش کی کہ آپ سے مزید تکلیف نا دوں مگر آپ کی سالگرہ پر آپ کو یہ پیغام بھیجنے سے خود کو نا روک سکا۔<br><br>
+        مجھے نہیں معلوم آپ اس وقت کہاں ہیں اور کیسی زندگی گزار رہی ہیں۔۔۔۔ میں نے ہمیشہ آپ کے لیے اچھا سوچا ہے اور آپ کے لیے دُعا ہی کی ہے کہ آپ خوش رہیں اور ایسا ہی ہوگا اِن شاء اللّٰہ
+        آپ کا میرے اس میسیج کا جواب دینا کوئی ضروری نہیں ۔۔۔ بس اپنا دل صاف کر لیں جیسے میں کر چکا ہوں آپ کے لیے۔<br><br>
+        کبھی بھی زندگی میں میری ضرورت ہو تو ضرور یاد کیجئے گا۔۔۔۔ ایک دوست کی حیثیت سے ۔۔۔جیسے ہم پہلے تھے۔۔۔ اور پلیز غصے میں کوئی میسیج مت کیجئے گا🫣🤭🤭<br><br>
+        آپ کو آپ کی زندگی کا یہ سال بہت بہت مبارک۔۔۔ اللّٰہ اسے مزید خوشیوں سے بھر دے۔۔۔ آمین ❤️۔
+      </p>
+    </div>
+    <button class="btn-glow" onclick="goToPage(2)">Memories We Left Behind ✨</button>
+  </section>
+
+  <section class="page" id="page3">
+    <h2 class="section-title">Places & Memories</h2>
+    <div class="memory-timeline">
+      <div class="memory-card">
+        <div class="memory-place">🌿 F9 Park</div>
+        <p class="memory-text">میں دوبارہ نہیں گیا آپ کے بعد اور نا کبھی جاؤں گا۔۔<br>پہلی بار بھی آپ کے ساتھ گیا تھا اور آخری بار بھی</p>
+      </div>
+      <div class="memory-card">
+        <div class="memory-place">☕ The Other Places we visited Together</div>
+        <p class="memory-text">اور باقی جگہ جہاں جہاں آپ کے ساتھ گیا تھا کوشش کرتا ہوں نا جاؤں۔۔۔ ہر جگہ آپ کی یادیں ہوتی</p>
+      </div>
+      <div class="memory-card">
+        <div class="memory-place">🎓 University</div>
+        <p class="memory-text">ہاں یونیورسٹی جانا مجبوری ہے۔۔۔ 🫣😅<br>لیکن تھوڑا سے وقت رہ گیا ہے یونیورسٹی کا بھی</p>
+      </div>
+      <div class="memory-card">
+        <div class="memory-place">🌙 Islamabad</div>
+        <p class="memory-text">ہاں میں اسلام آباد چھوڑ جاؤں گا یہ بات پکی ہے ۔ یہاں رہنا اب مشکل ہے میرے لیے</p>
+      </div>
+    </div>
+    <button class="btn-glow" onclick="goToPage(3)">A Letter I Never Sent 💌</button>
+  </section>
+
+  <section class="page" id="page4">
+    <h2 class="section-title">A Letter I Never Sent</h2>
+    <div class="envelope-container" onclick="openEnvelope()">
+      <div class="envelope" id="theEnvelope">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">❤️</div>
+          <p style="font-size:0.8rem;color:#8b4513;margin-top:50px;z-index:4;position:relative;">To Samar</p>
+        </div>
+        <div class="envelope-back">✉️ Tap to open</div>
+      </div>
+    </div>
+    <p class="tap-hint" id="envelopeHint">✨ Tap the envelope to open ✨</p>
+
+    <div class="letter-content" id="letterContent">
+      <div class="letter-paper">
+        <p class="letter-line"><em>If it were in my control…</em> I would never let you go.</p>
+        <p class="letter-line"><em>I honestly don't know where you are right now…</em> or what your life looks like these days.</p>
+        <p class="letter-line"><em>But the truth is…</em> I don't try to know either.</p>
+        <p class="letter-line"><em>Not because I stopped loving you…</em> but because I never wanted to hurt you again.</p>
+      </div>
+    </div>
+    <button class="btn-glow" onclick="goToPage(4)" style="display:none;" id="finalBtn">One Last Thing 🌙</button>
+  </section>
+
+  <section class="page" id="page5">
+    <h2 class="final-title">One Last Thing…</h2>
+    <div class="glass-card" style="text-align: center;">
+      <span style="font-size: 3.5rem; display:block; margin-bottom: 15px;">❤️</span>
+      <p class="final-message">
+        jesy mainy phly bola..<br>
+        zindagi ma kisi bhi jaga kisi b maqam py merii zrurt ho to mjy zrur yad kijiye ga..<br><br>
+        Aur bht bht khush raha karein.. Ap ki kushi ma hi merii khushi hai<br><br>
+        I told you in my last message...<br>
+        <strong style="color:var(--pink);font-size:1.1em;">You will be in my heart forever...</strong><br><br>
+        Stay Blessed Dear Samar! ❤️
+      </p>
+    </div>
+    <p class="goodbye-text">Goodbye, Samar ❤️</p>
+  </section>
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+const dots = document.querySelectorAll('.dot');
+let currentPage = 0;
+const isMobile = window.matchMedia('(max-width:600px)').matches;
+
+function goToPage(index) {
+  if (index < 0 || index >= pages.length) return;
+  
+  pages[currentPage].classList.remove('active');
+  dots[currentPage].classList.remove('active');
+  
+  currentPage = index;
+  
+  pages[currentPage].classList.add('active');
+  dots[currentPage].classList.add('active');
+  
+  const filters = ['brightness(0.8)', 'brightness(0.65)', 'brightness(0.5)', 'brightness(0.4)', 'brightness(0.3)'];
+  document.getElementById('bgLayer').style.filter = filters[currentPage];
+}
+
+function openEnvelope() {
+  const env = document.getElementById('theEnvelope');
+  if (env.classList.contains('opened')) return;
+  
+  env.classList.add('opened');
+  document.getElementById('envelopeHint').style.display = 'none';
+  
+  setTimeout(() => {
+    const letter = document.getElementById('letterContent');
+    letter.style.display = 'block';
+    document.getElementById('finalBtn').style.display = 'inline-block';
+    letter.scrollIntoView({ behavior: 'smooth' });
+  }, 800);
+}
+
+// پارٹیکلز
+const canvas = document.getElementById('particleCanvas');
+if (!isMobile && canvas) {
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = canvas.height + 10;
+      this.size = Math.random() * 4 + 2;
+      this.speed = Math.random() * 1 + 0.5;
+      this.opacity = Math.random() * 0.5 + 0.2;
+    }
+    update() {
+      this.y -= this.speed;
+      if (this.y < -10) {
+        this.y = canvas.height + 10;
+        this.x = Math.random() * canvas.width;
+      }
+    }
+    draw() {
+      ctx.fillStyle = `rgba(244, 167, 185, ${this.opacity})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  for(let i=0; i<25; i++) particles.push(new Particle());
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// کنٹرولز
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') goToPage(Math.min(currentPage + 1, pages.length - 1));
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') goToPage(Math.max(currentPage - 1, 0));
+});
+
+let touchStartY = 0;
+document.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, {passive: true});
+document.addEventListener('touchend', e => {
+  // اگر یوزر پیج 2 کے کارڈ کے اندر اسکرول کر رہا ہو تو پیج چینج نہ ہو
+  if (e.target.closest('.scrollable-card') || e.target.closest('.memory-timeline') || e.target.closest('.letter-content')) {
+    return; 
+  }
+  
+  const diffY = touchStartY - e.changedTouches[0].clientY;
+  if (Math.abs(diffY) > 60) {
+    if (diffY > 0) goToPage(Math.min(currentPage + 1, pages.length - 1));
+    else goToPage(Math.max(currentPage - 1, 0));
+  }
+}, {passive: true});
+</script>
+</body>
+</html>
